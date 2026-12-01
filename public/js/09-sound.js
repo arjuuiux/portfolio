@@ -1,6 +1,6 @@
 (function(){
 var D=document,H=D.documentElement,btn=D.getElementById("sndbtn");if(!btn)return;
-var KEY="chimp-sound",SEEN="chimp-seen",on=false,ac=null,master=null,lastHover=0;
+var hv=0,KEY="chimp-sound",SEEN="chimp-seen",on=false,ac=null,master=null,lastHover=0;
 function ls(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){return null}}
 function ctx(){if(!ac){var C=window.AudioContext||window.webkitAudioContext;if(!C)return null;ac=new C();master=ac.createGain();master.gain.value=.9;master.connect(ac.destination)}
  if(ac.state==="suspended")ac.resume();return ac}
@@ -11,7 +11,7 @@ function t(f,d,w,v,f2,at){var c=ctx();if(!c)return;var s=c.currentTime+(at||0),o
  o.connect(g);g.connect(master);o.start(s);o.stop(s+d+.03)}
 var S={
  tap:function(){t(620,.06,"triangle",.07,420)},
- hover:function(){t(1500,.025,"sine",.014)},
+ hover:function(){var n=[1175,1319,1568,1760,1319][hv++%5];t(n,.045,"sine",.04,n*.94)},
  on:function(){t(440,.1,"triangle",.09);t(660,.14,"triangle",.09,null,.09)},
  off:function(){t(660,.1,"triangle",.09);t(330,.16,"triangle",.09,null,.09)},
  open:function(){t(300,.16,"sine",.08,760)},
@@ -34,8 +34,8 @@ D.addEventListener("click",function(e){var el=e.target.closest&&e.target.closest
  if(!el||el.closest("#sndbtn,#chatbtn,#cclose,#sp .spx,#tgl,#cfb,#lb,#sp"))return;play("tap")},true);
 D.addEventListener("click",function(e){var el=e.target.closest&&e.target.closest("#chatbtn,#cclose,#sp .spx,#lb button");if(el)play(el.id==="chatbtn"?(D.getElementById("chat").classList.contains("open")?"open":"close"):"close")},false);
 // subtle hover ticks (mouse only)
-if(matchMedia("(hover:hover)").matches)D.addEventListener("pointerover",function(e){var el=e.target.closest&&e.target.closest(".wr,.card,.pill,.cfb,nav a");
- if(!el||el.contains(e.relatedTarget))return;var n=performance.now();if(n-lastHover<80)return;lastHover=n;play("hover")},true);
+if(matchMedia("(hover:hover)").matches)D.addEventListener("pointerover",function(e){var el=e.target.closest&&e.target.closest("a,button,[role=button],select,summary,.card,#cards>*,.wr,.pill,.cfb");
+ if(!el||el.contains(e.relatedTarget)||el.closest("#sp,#lb"))return;var n=performance.now();if(n-lastHover<70)return;lastHover=n;play("hover")},true);
 // theme change
 new MutationObserver(function(){play("theme")}).observe(H,{attributes:true,attributeFilter:["data-theme"]});
 // popups: website preview and screenshot lightbox
