@@ -5,8 +5,13 @@ export const dynamic = "force-dynamic";
 
 // Visitor counter backed by Upstash Redis (Vercel Marketplace → Upstash → Redis).
 // Both env-var naming schemes are accepted. Without them the count is simply hidden.
-const URL_ = process.env.UPSTASH_REDIS_REST_URL || process.env.KV_REST_API_URL || "";
-const TOKEN = process.env.UPSTASH_REDIS_REST_TOKEN || process.env.KV_REST_API_TOKEN || "";
+// Vercel may add a prefix to the variable names (e.g. STORAGE_KV_REST_API_URL), so match by suffix.
+function env(re: RegExp): string {
+  for (const [k, v] of Object.entries(process.env)) if (v && re.test(k) && !/READ_ONLY/.test(k)) return v;
+  return "";
+}
+const URL_ = env(/(KV_REST_API_URL|UPSTASH_REDIS_REST_URL)$/);
+const TOKEN = env(/(KV_REST_API_TOKEN|UPSTASH_REDIS_REST_TOKEN)$/);
 const KEY = "designerchimp:visitors";
 
 async function redis(cmd: string[]): Promise<number | null> {
