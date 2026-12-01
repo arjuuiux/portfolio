@@ -43,6 +43,9 @@ export async function GET() {
 // POST: count one new visitor (the browser calls this once per visitor).
 export async function POST(req: Request) {
   if (!URL_ || !TOKEN) return json(null);
+  const ua = req.headers.get("user-agent") || "";
+  if (/bot|crawl|spider|headless|lighthouse|vercel|preview|slurp|facebookexternalhit|whatsapp|telegram/i.test(ua))
+    return json(await redis(["GET", KEY]));
   const ip = (req.headers.get("x-forwarded-for") || "x").split(",")[0].trim();
   if (limited("visit:" + ip, 3, 60 * 60 * 1000)) return json(await redis(["GET", KEY]));
   return json(await redis(["INCR", KEY]));

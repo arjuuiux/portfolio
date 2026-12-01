@@ -55,7 +55,8 @@ var ms=D.getElementById("msgs");if(ms){var seen=new WeakSet();
 addEventListener("hashchange",function(){play("nav")});
 // visitor count: count each browser once, then just read
 (function(){var vc=D.getElementById("vc"),vn=D.getElementById("vn");if(!vc)return;
- var fresh=!ls(SEEN);
+ var bot=navigator.webdriver||/bot|crawl|spider|headless|lighthouse|vercel|preview|slurp|facebookexternalhit|whatsapp|telegram/i.test(navigator.userAgent||"");
+ var fresh=!bot&&!ls(SEEN);if(fresh)ls(SEEN,"1");
  fetch("/api/visits",{method:fresh?"POST":"GET",cache:"no-store"}).then(function(r){return r.json()}).then(function(j){
-  if(typeof j.count==="number"&&j.count>0){vn.textContent=j.count.toLocaleString("en-US");vc.hidden=false;if(fresh)ls(SEEN,"1")}}).catch(function(){})})();
+  if(typeof j.count==="number"&&j.count>0){vn.textContent=j.count.toLocaleString("en-US");vc.hidden=false}else if(fresh)try{localStorage.removeItem(SEEN)}catch(e){}}).catch(function(){if(fresh)try{localStorage.removeItem(SEEN)}catch(e){}})})();
 })();
