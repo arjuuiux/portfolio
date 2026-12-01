@@ -19,6 +19,8 @@ var S={
  send:function(){t(560,.07,"triangle",.08,860)},
  recv:function(){t(880,.07,"sine",.08);t(1180,.11,"sine",.07,null,.07)},
  theme:function(){t(900,.05,"square",.03,300);t(300,.12,"sine",.07,600,.04)},
+ peek:function(){t(380,.14,"sine",.08,980);t(1500,.05,"triangle",.025,null,.1)},
+ hide:function(){t(760,.11,"sine",.07,240)},
  nav:function(){t(420,.09,"sine",.05,560)},
  success:function(){[523,659,784,1047].forEach(function(f,i){t(f,.18,"triangle",.08,null,i*.075)})},
  error:function(){t(190,.16,"square",.05,140)}
@@ -51,6 +53,12 @@ var ms=D.getElementById("msgs");if(ms){var seen=new WeakSet();
   else if(!b.classList.contains("dots")&&!seen.has(b)&&b.dataset.rd!=="1"){seen.add(b);if(b.textContent.length)play("recv")}}
  Array.prototype.forEach.call(ms.children,function(b){seen.add(b)});
  new MutationObserver(function(rs){rs.forEach(function(r){if(r.type==="childList")r.addedNodes.forEach(chk);else chk(r.target)})}).observe(ms,{childList:true,attributes:true,attributeFilter:["class"],subtree:true})}
+// the shy chimps: peeking up and ducking away as the mouse moves, plus appearing on scroll
+Array.prototype.forEach.call(D.querySelectorAll(".shy"),function(el){var last=null,lt=0;
+ new MutationObserver(function(){var st=el.style.getPropertyValue("--ty")==="46%"?"hid":"up";
+  if(last!==null&&st!==last){var n=performance.now();if(n-lt>220){lt=n;play(st==="hid"?"hide":"peek")}}last=st}).observe(el,{attributes:true,attributeFilter:["style"]});
+ var was=el.classList.contains("in");new MutationObserver(function(){var now=el.classList.contains("in");if(now&&!was)play("peek");was=now}).observe(el,{attributes:true,attributeFilter:["class"]})});
+var say=D.getElementById("say");if(say){var sw=say.classList.contains("in");new MutationObserver(function(){var n=say.classList.contains("in");if(n&&!sw)play("recv");sw=n}).observe(say,{attributes:true,attributeFilter:["class"]})}
 // moving between sections / case studies
 addEventListener("hashchange",function(){play("nav")});
 // visitor count: count each browser once, then just read
