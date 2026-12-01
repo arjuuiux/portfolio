@@ -1,10 +1,15 @@
-import Anthropic from "@anthropic-ai/sdk";
 import { CHIMP_SYSTEM } from "@/lib/chimp-prompt";
 import { limited } from "@/lib/rate-limit";
 
 export const runtime = "nodejs";
 
-const MODEL = process.env.CHAT_MODEL || "claude-haiku-5-5";
+/*
+ * Chimp chat → Groq (free tier, OpenAI-compatible API). Get a free key at console.groq.com.
+ * Env: GROQ_API_KEY (required), GROQ_MODEL (optional), GROQ_BASE_URL (optional, for testing).
+ */
+const BASE = process.env.GROQ_BASE_URL || "https://api.groq.com/openai/v1";
+const PRIMARY = process.env.GROQ_MODEL || "llama-3.3-70b-versatile";
+const BACKUP = "llama-3.1-8b-instant"; // bigger daily allowance; used if the primary is rate-limited or unavailable
 
 type Msg = { role: "user" | "assistant"; content: string };
 
@@ -21,10 +26,24 @@ function clean(input: unknown): Msg[] | null {
   return out.length && out[out.length - 1].role === "user" ? out : null;
 }
 
+function call(model: string, messages: Msg[], key: string) {
+  return fetch(`${BASE}/chat/completions`, {
+    method: "POST",
+    headers: { Authorization: `Bearer ${key}`, "Content-Type": "application/json" },
+    body: JSON.stringify({
+      model,
+      stream: true,
+      max_tokens: 220,
+      temperature: 0.8,
+      messages: [{ role: "system", content: CHIMP_SYSTEM }, ...messages],
+    }),
+  });
+}
+
 export async function POST(req: Request) {
-  if (!process.env.ANTHROPIC_API_KEY) {
-    return Response.json({ code: "none" }, { status: 503 });
-  }
+  const key = process.env.GROQ_API_KEY;
+  if (!key) return Response.json({ code: "none" }, { status: 503 });
+
   const ip = req.headers.get("x-forwarded-for")?.split(",")[0].trim() || "anon";
   if (limited(`chat:${ip}`, 20, 10 * 60_000)) {
     return Response.json({ code: "rate_limited" }, { status: 429 });
@@ -38,26 +57,51 @@ export async function POST(req: Request) {
   const messages = clean(body.messages);
   if (!messages) return Response.json({ code: "bad_request" }, { status: 400 });
 
-  const client = new Anthropic();
-  const stream = client.messages.stream({
-    model: MODEL,
-    max_tokens: 220,
-    system: CHIMP_SYSTEM,
-    messages,
-  });
+  let upstream: Response | null = null;
+  for (const model of [PRIMARY, BACKUP]) {
+    try {
+      const r = await call(model, messages, key);
+      if (r.ok && r.body) {
+        upstream = r;
+        break;
+      }
+    } catch {
+      /* try the backup model */
+    }
+  }
+  if (!upstream || !upstream.body) {
+    return Response.json({ code: "rate_limited" }, { status: 429 });
+  }
 
   const enc = new TextEncoder();
+  const dec = new TextDecoder();
+  const reader = upstream.body.getReader();
   return new Response(
     new ReadableStream({
       async start(controller) {
+        let buf = "";
         try {
-          for await (const ev of stream) {
-            if (ev.type === "content_block_delta" && ev.delta.type === "text_delta") {
-              controller.enqueue(enc.encode(ev.delta.text));
+          for (;;) {
+            const { done, value } = await reader.read();
+            if (done) break;
+            buf += dec.decode(value, { stream: true });
+            let nl;
+            while ((nl = buf.indexOf("\n")) >= 0) {
+              const line = buf.slice(0, nl).trim();
+              buf = buf.slice(nl + 1);
+              if (!line.startsWith("data:")) continue;
+              const data = line.slice(5).trim();
+              if (!data || data === "[DONE]") continue;
+              try {
+                const text = JSON.parse(data).choices?.[0]?.delta?.content;
+                if (text) controller.enqueue(enc.encode(text));
+              } catch {
+                /* ignore partial/odd lines */
+              }
             }
           }
         } catch {
-          /* client shows its friendly fallback if nothing arrived */
+          /* the client shows its friendly fallback if nothing arrived */
         }
         controller.close();
       },

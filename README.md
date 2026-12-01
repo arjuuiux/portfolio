@@ -22,7 +22,7 @@ npm run build && npm start
 | `public/js/*.js` | The page scripts (theme, main animation system, chat, reveal, effects, lightbox, contact form) |
 | `public/{prana,mjk,crm,mkt,chef,pocket,me}/` | Images |
 | `public/Arjun-Resume.pdf` | Resume (the "Resume" tab) |
-| `app/api/chat/route.ts` | Chimp chat → Anthropic API (streams the reply). System prompt in `lib/chimp-prompt.ts` |
+| `app/api/chat/route.ts` | Chimp chat → Groq's free API (streams the reply). System prompt in `lib/chimp-prompt.ts` |
 | `app/api/contact/route.ts` | Contact form → email via Resend |
 
 Edit text in `content/*.html`; edit styles in `public/styles.css`.
@@ -31,7 +31,7 @@ Edit text in `content/*.html`; edit styles in `public/styles.css`.
 
 1. Push this folder to a Git repo and import it in Vercel (framework: Next.js, no settings needed).
 2. Add environment variables (see `.env.example`):
-   - `ANTHROPIC_API_KEY` — makes the chimp chat answer. Without it the chimp shows its "can't chat right now" line.
+   - `GROQ_API_KEY` — free key from console.groq.com; makes the chimp chat answer. Without it the chimp shows its "can't chat right now" line.
    - `RESEND_API_KEY` (+ `CONTACT_TO`) — makes the contact form email you. Without it the form shows
      "Couldn't send" and the WhatsApp fallback. With Resend's free sender (`onboarding@resend.dev`) mail
      only reaches the address your Resend account is registered with; verify your domain to send elsewhere.

@@ -8,7 +8,6 @@
     "start": "next start"
   },
   "dependencies": {
-    "@anthropic-ai/sdk": "latest",
     "next": "latest",
     "react": "latest",
     "react-dom": "latest"
