@@ -2,9 +2,36 @@ import fs from "node:fs";
 import path from "node:path";
 import type { Metadata, Viewport } from "next";
 
+const SITE = "https://designerchimp.vercel.app";
+const TITLE = "Designer Chimp — Arjun MK, UI/UX & Product Designer";
+const DESC =
+  "Portfolio of Arjun MK, a UI/UX and product designer with 3+ years of experience designing websites, mobile apps, and web apps and dashboards.";
+
 export const metadata: Metadata = {
-  title: "Designer Chimp — Arjun MK, UI/UX & Product Designer",
+  metadataBase: new URL(SITE),
+  title: TITLE,
+  description: DESC,
+  alternates: { canonical: "/" },
+  robots: { index: true, follow: true },
+  openGraph: { type: "website", url: SITE, siteName: "Designer Chimp", title: TITLE, description: DESC, locale: "en_IN" },
+  twitter: { card: "summary_large_image", title: TITLE, description: DESC },
 };
+
+const JSON_LD = JSON.stringify({
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Person",
+      "@id": SITE + "/#arjun",
+      name: "Arjun MK",
+      jobTitle: "UI/UX & Product Designer",
+      url: SITE,
+      knowsAbout: ["UI design", "UX design", "Product design", "Website design", "Mobile app design", "Dashboard design"],
+      sameAs: ["https://www.linkedin.com/in/arjun-mk-4b2256248", "https://www.instagram.com/arts_of_ambrozz"],
+    },
+    { "@type": "WebSite", "@id": SITE + "/#site", url: SITE, name: "Designer Chimp", description: DESC, inLanguage: "en", author: { "@id": SITE + "/#arjun" } },
+  ],
+});
 
 export const viewport: Viewport = {
   width: "device-width",
@@ -27,6 +54,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html lang="en" suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: THEME_INIT }} />
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON_LD }} />
         {/* Served untouched from /public: bundlers rewrite/drop some modern properties (e.g. `scale`) and the design must not change by a pixel */}
         <link rel="stylesheet" href="/styles.css" />
         <link rel="preconnect" href="https://fonts.googleapis.com" />
