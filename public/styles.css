@@ -190,7 +190,7 @@ header,.hero,.sec,footer{transition:border-color .8s}
 @media(hover:hover){.ap:hover{transform:rotate(0) scale(1.03)}.ap:hover img{filter:none}.ap:hover::after{opacity:0}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 
-:root{--prana:url("/prana/thumb.webp")}
+:root{--prana:url("/prana/thumb-v2.webp")}
 /* case study */
 #case{display:none;padding-bottom:70px}
 html.case-on #case{display:block}
