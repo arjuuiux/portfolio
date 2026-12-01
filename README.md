@@ -41,3 +41,6 @@ Edit text in `content/*.html`; edit styles in `public/styles.css`.
 
 - Instagram pill links to `https://www.instagram.com/` until the handle is added (`content/10-connect.html`).
 - Websites list opens in a new tab; the in-page popup needs each site to allow embedding.
+
+## Sound and visitor counter
+Bottom-left pill: sound effects toggle (off by default, remembered per browser; sounds are synthesized in `public/js/09-sound.js`) and a visitor count from `/api/visits` (Upstash Redis). Without the Upstash env vars the count is hidden.
