@@ -8,8 +8,38 @@ export const runtime = "nodejs";
  * Env: GROQ_API_KEY (required), GROQ_MODEL (optional), GROQ_BASE_URL (optional, for testing).
  */
 const BASE = process.env.GROQ_BASE_URL || "https://api.groq.com/openai/v1";
-const PRIMARY = process.env.GROQ_MODEL || "llama-3.3-70b-versatile";
-const BACKUP = "llama-3.1-8b-instant"; // bigger daily allowance; used if the primary is rate-limited or unavailable
+/*
+ * Groq retires models regularly, so instead of hard-coding one, ask Groq which models this key can use
+ * and take the first from the preference list (cached for an hour). GROQ_MODEL forces a specific one.
+ */
+const PREFERRED = [
+  "openai/gpt-oss-120b",
+  "openai/gpt-oss-20b",
+  "llama-3.3-70b-versatile",
+  "llama-3.1-8b-instant",
+  "qwen/qwen3.6-27b",
+  "moonshotai/kimi-k2-instruct-0905",
+];
+const NOT_CHAT = /whisper|orpheus|tts|guard|safeguard|embed|compound|prompt-guard/i;
+let cache: { at: number; models: string[] } | null = null;
+
+async function pickModels(key: string): Promise<string[]> {
+  if (process.env.GROQ_MODEL) return [process.env.GROQ_MODEL];
+  if (cache && Date.now() - cache.at < 3_600_000) return cache.models;
+  let available: string[] = [];
+  try {
+    const r = await fetch(`${BASE}/models`, { headers: { Authorization: `Bearer ${key}` } });
+    if (r.ok) available = ((await r.json()).data || []).map((m: { id: string }) => m.id).filter((id: string) => !NOT_CHAT.test(id));
+  } catch {
+    /* fall back to the preference list */
+  }
+  const ordered = available.length
+    ? [...PREFERRED.filter((m) => available.includes(m)), ...available.filter((m) => !PREFERRED.includes(m))]
+    : PREFERRED;
+  const models = ordered.slice(0, 3);
+  if (available.length) cache = { at: Date.now(), models };
+  return models;
+}
 
 type Msg = { role: "user" | "assistant"; content: string };
 
@@ -33,8 +63,9 @@ function call(model: string, messages: Msg[], key: string) {
     body: JSON.stringify({
       model,
       stream: true,
-      max_tokens: 220,
+      max_tokens: 600, // headroom for reasoning models; the chimp's replies stay short by instruction
       temperature: 0.8,
+      ...(model.includes("gpt-oss") ? { reasoning_effort: "low" } : {}),
       messages: [{ role: "system", content: CHIMP_SYSTEM }, ...messages],
     }),
   });
@@ -60,7 +91,7 @@ export async function POST(req: Request) {
   let upstream: Response | null = null;
   let failStatus = 0;
   let failDetail = "";
-  for (const model of [PRIMARY, BACKUP]) {
+  for (const model of await pickModels(key)) {
     try {
       const r = await call(model, messages, key);
       if (r.ok && r.body) {
