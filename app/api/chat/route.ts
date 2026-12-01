@@ -58,6 +58,8 @@ export async function POST(req: Request) {
   if (!messages) return Response.json({ code: "bad_request" }, { status: 400 });
 
   let upstream: Response | null = null;
+  let failStatus = 0;
+  let failDetail = "";
   for (const model of [PRIMARY, BACKUP]) {
     try {
       const r = await call(model, messages, key);
@@ -65,12 +67,19 @@ export async function POST(req: Request) {
         upstream = r;
         break;
       }
-    } catch {
-      /* try the backup model */
+      failStatus = r.status;
+      failDetail = (await r.text().catch(() => "")).slice(0, 300);
+      console.error("groq error", model, failStatus, failDetail);
+      if (failStatus === 401 || failStatus === 403) break; // a bad key will fail on every model
+    } catch (e) {
+      failDetail = String(e).slice(0, 200);
+      console.error("groq fetch failed", model, failDetail);
     }
   }
   if (!upstream || !upstream.body) {
-    return Response.json({ code: "rate_limited" }, { status: 429 });
+    // Groq's own message (e.g. "Invalid API Key") contains no secrets; it is returned to help debugging.
+    const code = failStatus === 429 ? "rate_limited" : failStatus === 401 || failStatus === 403 ? "auth" : "error";
+    return Response.json({ code, status: failStatus, detail: failDetail }, { status: failStatus === 429 ? 429 : 502 });
   }
 
   const enc = new TextEncoder();
