@@ -2,7 +2,12 @@
 (function(){
 var D=document,btn=D.getElementById("chatbtn"),box=D.getElementById("chat"),ms=D.getElementById("msgs"),f=D.getElementById("cform"),inp=D.getElementById("cin"),sb=D.getElementById("csend"),chips=D.getElementById("chips");
 var hist=[],busy=false;
-function fmt(el,t){el.textContent="";t.split(/(\*[^*\n]+\*)/).forEach(function(s){if(!s)return;if(/^\*[^*\n]+\*$/.test(s)){var e=D.createElement("em");e.textContent=s.slice(1,-1);el.appendChild(e)}else el.appendChild(D.createTextNode(s))})}
+var IMG={photo1:["me/about-1b.webp","Arjun in a rust shirt and white mundu"],photo2:["me/about-2.webp","Arjun viewing paintings at an art gallery"],portrait:["me/portrait.svg","Ink portrait of Arjun"],sketch:["me/draw-sketch.webp","Graphite portrait drawing"],boxer:["me/draw-boxer.webp","Graphite drawing of a boxer"],bride:["me/draw-bride.webp","Graphite portrait drawing"],collage:["me/collage.webp","Lake collage"],hand:["me/hand.webp","Silhouette by a railing"]};
+function lk(el,t){t.split(/(https?:\/\/[^\s<>"]*[^\s<>".,;:!?)]|[\w.+-]+@[\w-]+\.[\w.-]*\w|\+91[\d ]{9,13}\d)/).forEach(function(x,n){if(!x)return;if(n%2==0){el.appendChild(D.createTextNode(x));return}var a=D.createElement("a");a.textContent=/^https?:/.test(x)?x.replace(/^https?:\/\/(www\.)?/,"").replace(/\/$/,""):x;if(/^https?:/.test(x)){a.href=x;a.target="_blank";a.rel="noopener"}else if(x.charAt(0)=="+")a.href="tel:"+x.replace(/\s/g,"");else a.href="mailto:"+x;el.appendChild(a)})}
+function fmt(el,t){el.textContent="";t=t.replace(/\[(img:[a-z0-9]*)?$/,"").replace(/\[img:[a-z0-9]*$/,"");
+ t.split(/(\[img:[a-z0-9]+\])/).forEach(function(part){if(!part)return;var m=/^\[img:([a-z0-9]+)\]$/.exec(part);
+  if(m){var d=IMG[m[1]];if(d){var a=D.createElement("a");a.className="cimg";a.href="/"+d[0];a.target="_blank";a.rel="noopener";var im=D.createElement("img");im.src="/"+d[0];im.alt=d[1];im.loading="lazy";a.appendChild(im);el.appendChild(a)}return}
+  part.split(/(\*[^*\n]+\*)/).forEach(function(s){if(!s)return;if(/^\*[^*\n]+\*$/.test(s)){var e=D.createElement("em");e.textContent=s.slice(1,-1);el.appendChild(e)}else lk(el,s)})})}
 function add(r,t){var b=D.createElement("div");b.className="b "+(r=="user"?"u":"c");fmt(b,t);ms.appendChild(b);ms.scrollTop=ms.scrollHeight;return b}
 function open(v){box.classList.toggle("open",v);btn.setAttribute("aria-expanded",v?"true":"false");if(v)setTimeout(function(){inp.focus()},300)}
 btn.onclick=function(){open(!box.classList.contains("open"))};
@@ -12,8 +17,11 @@ D.addEventListener("keydown",function(e){if(e.key=="Escape"&&box.classList.conta
 add("c","*peeks out* …oh! Hi 🐵\n\nI’m Arjun’s shy AI chimp. Ask me anything about his work!");
 ["What does Arjun design?","Tell me about his projects","How does he work?","How can I hire him?"].forEach(function(q){var b=D.createElement("button");b.type="button";b.textContent=q;b.onclick=function(){ask(q)};chips.appendChild(b)});
 var FB=[
-[/hire|contact|reach|email|mail|whatsapp|phone|call|talk|available|work with|get in touch|say hi|freelance/i,"*waves tiny hand* …the easiest way is the “Say hi” section at the bottom: drop your number and what you need, and Arjun replies himself. Email, WhatsApp and LinkedIn are there too 🐵"],
-[/resume|cv\b/i,"*digs in a drawer* …there’s a “Resume” button on the page that opens his PDF in a new tab. Want it sent? His email is in the “Say hi” section 🍌"],
+[/photo|picture|pic\b|selfie|face|look like|image of him|see him/i,"*blushes* …that’s him! 🐵\n[img:photo1]\n[img:photo2]"],
+[/draw|sketch|art\b|paint|collage|hobb|beyond/i,"*gets shy* …he draws graphite portraits and makes collages; they’re in “Beyond the interface” 🐵\n[img:sketch]\n[img:boxer]"],
+[/insta|linkedin|social|profile|follow/i,"*waves tiny hand* …find Arjun here:\nInstagram: https://www.instagram.com/arts_of_ambrozz\nLinkedIn: https://www.linkedin.com/in/arjun-mk-4b2256248"],
+[/hire|contact|reach|email|mail|whatsapp|phone|number|call|talk|available|work with|get in touch|say hi|freelance/i,"*waves tiny hand* …here you go 🐵\nEmail: arjunpc.am@gmail.com\nPhone / WhatsApp: +91 75609 01008\nWhatsApp chat: https://wa.me/917560901008\nOr leave your number in the “Say hi” section at the bottom."],
+[/resume|cv\b/i,"*digs in a drawer* …here’s his resume 🍌\nhttps://designerchimp.vercel.app/Arjun-Resume.pdf"],
 [/price|cost|rate|charge|budget|quote|fee/i,"*fidgets* …I don’t know prices, I just live here! Tell Arjun what you need in the “Say hi” section and he’ll reply with the details."],
 [/process|how does he work|how do you work|workflow|steps/i,"His process is four steps: Watch, Sketch, Build (pixel-tight UI in Figma), then Release. You can see it in the “How I work” section ✏️"],
 [/prana|mjk|crm|marketplace|chef|pocket|forge|easy ?store|saifit|cookist|installment|project|case stud|portfolio|work/i,"*peeks out* …the case studies are in “Selected work”: With Prana, Micro Installment Management System, Multi-Industry CRM, Creative Marketplace, Chef Cloud and Pocket. Tap one to see the full story! Arjun also designed ForgeERP, Easy Store, SAIFIT and Cookist 🐵"],
