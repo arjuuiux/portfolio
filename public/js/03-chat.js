@@ -17,7 +17,8 @@ var FB=[
 [/price|cost|rate|charge|budget|quote|fee/i,"*fidgets* …I don’t know prices, I just live here! Tell Arjun what you need in the “Say hi” section and he’ll reply with the details."],
 [/process|how does he work|how do you work|workflow|steps/i,"His process is four steps: Watch, Sketch, Build (pixel-tight UI in Figma), then Release. You can see it in the “How I work” section ✏️"],
 [/prana|mjk|crm|marketplace|chef|pocket|forge|easy ?store|saifit|cookist|installment|project|case stud|portfolio|work/i,"*peeks out* …the case studies are in “Selected work”: With Prana, Micro Installment Management System, Multi-Industry CRM, Creative Marketplace, Chef Cloud and Pocket. Tap one to see the full story! Arjun also designed ForgeERP, Easy Store, SAIFIT and Cookist 🐵"],
-[/service|what (does|do) (he|arjun|you)|design|offer|do you do|speciali|skills?/i,"Arjun designs UI/UX for websites and landing pages, mobile apps, and web apps and dashboards. He’s done 30+ websites, 3+ mobile apps and 4+ web applications ✏️"],
+[/experience|years|how long|senior|junior|fresher|how experienced/i,"Arjun has 3+ years of design experience: 30+ websites and landing pages, 3+ mobile apps and 4+ web applications so far ✏️"],
+[/service|what (does|do) (he|arjun|you)|design|offer|do you do|speciali|skills?/i,"Arjun designs UI/UX for websites and landing pages, mobile apps, and web apps and dashboards. He has 3+ years of experience: 30+ websites, 3+ mobile apps and 4+ web applications ✏️"],
 [/who|about|arjun|yourself|you a bot|ai\b|human|real/i,"*pokes head out* …I’m Arjun’s shy AI chimp, not a person! Arjun MK is a UI/UX and product designer. Ask me about his work, or say hi to him at the bottom of the page 🐵"],
 [/^(hi|hello|hey|yo|hola|sup)\b/i,"*peeks out* …oh! Hi 🐵 Ask me about Arjun’s projects, what he designs, or how to reach him."]
 ];
