@@ -799,3 +799,5 @@ html.case-on .rb,html.case-on #cur,html.case-on #lay,html.case-on #gl{display:no
 #sp.ld .spl{display:flex}
 #sp iframe{position:relative;width:100%;height:100%;border:0;background:transparent;display:block}
 @media(max-width:760px){#sp .sph2{display:none}#sp .spo{margin-left:auto}}
+
+#sp .spo{display:inline-flex;align-items:center;gap:7px}#sp .spo svg{flex:none;transition:transform .2s}#sp .spo:hover svg{transform:translate(1px,-1px)}
