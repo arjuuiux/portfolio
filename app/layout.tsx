@@ -3,9 +3,9 @@ import path from "node:path";
 import type { Metadata, Viewport } from "next";
 
 const SITE = "https://designerchimp.vercel.app";
-const TITLE = "Designer Chimp — Arjun MK, UI/UX & Product Designer";
+const TITLE = "Freelance UI/UX Designer in Kerala, India — Arjun MK";
 const DESC =
-  "Portfolio of Arjun MK, a UI/UX and product designer with 3+ years of experience designing websites, mobile apps, and web apps and dashboards.";
+  "Freelance UI/UX designer in Kerala, India. Arjun MK designs websites, mobile apps and dashboards for clients in Kochi, Kannur, Bangalore and across India.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE),
@@ -24,10 +24,26 @@ const JSON_LD = JSON.stringify({
       "@type": "Person",
       "@id": SITE + "/#arjun",
       name: "Arjun MK",
-      jobTitle: "UI/UX & Product Designer",
+      jobTitle: "Freelance UI/UX & Product Designer",
       url: SITE,
-      knowsAbout: ["UI design", "UX design", "Product design", "Website design", "Mobile app design", "Dashboard design"],
+      knowsAbout: ["UI design", "UX design", "UI/UX design", "Product design", "Website design", "Mobile app design", "Dashboard design"],
       sameAs: ["https://www.linkedin.com/in/arjun-mk-4b2256248", "https://www.instagram.com/arts_of_ambrozz"],
+    },
+    {
+      "@type": "ProfessionalService",
+      "@id": SITE + "/#service",
+      name: "Arjun MK — Freelance UI/UX Design",
+      url: SITE,
+      description: "Freelance UI/UX and product design: websites, mobile apps, web apps and dashboards.",
+      provider: { "@id": SITE + "/#arjun" },
+      serviceType: ["UI/UX design", "Website design", "Mobile app design", "Dashboard design"],
+      areaServed: [
+        { "@type": "City", name: "Kochi" },
+        { "@type": "City", name: "Kannur" },
+        { "@type": "City", name: "Bangalore" },
+        { "@type": "AdministrativeArea", name: "Kerala" },
+        { "@type": "Country", name: "India" },
+      ],
     },
     { "@type": "WebSite", "@id": SITE + "/#site", url: SITE, name: "Designer Chimp", description: DESC, inLanguage: "en", author: { "@id": SITE + "/#arjun" } },
   ],
