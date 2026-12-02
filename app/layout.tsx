@@ -74,7 +74,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <script dangerouslySetInnerHTML={{ __html: THEME_INIT }} />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON_LD }} />
         {/* Google Tag Manager */}
-        <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-MWJ6RMDB" />
+        <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-NZZ6N3QW" />
         <script
           dangerouslySetInnerHTML={{
             __html:
