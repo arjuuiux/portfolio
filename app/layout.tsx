@@ -26,6 +26,8 @@ const JSON_LD = JSON.stringify({
       name: "Arjun MK",
       jobTitle: "Freelance UI/UX & Product Designer",
       url: SITE,
+      address: { "@type": "PostalAddress", addressLocality: "Kannur", addressRegion: "Kerala", addressCountry: "IN" },
+      worksFor: { "@type": "Organization", name: "Accolades Integrated" },
       knowsAbout: ["UI design", "UX design", "UI/UX design", "Product design", "Website design", "Mobile app design", "Dashboard design"],
       sameAs: ["https://www.linkedin.com/in/arjun-mk-4b2256248", "https://www.instagram.com/arts_of_ambrozz"],
     },

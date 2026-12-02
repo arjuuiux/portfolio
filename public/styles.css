@@ -821,3 +821,12 @@ html.case-on .rb,html.case-on #cur,html.case-on #lay,html.case-on #gl{display:no
 #corner .vc i{width:7px;height:7px;border-radius:50%;background:#2fbf71;box-shadow:0 0 0 3px rgba(47,191,113,.2)}
 #corner .vc b{font-weight:600;color:var(--ink)}
 @media(max-width:560px){#sndbtn .sl{display:none}#sndbtn{padding:0 9px}#corner{height:38px}}
+.ex{border-top:1px solid var(--line);display:grid;grid-template-columns:clamp(150px,18vw,260px) 1fr;gap:16px clamp(20px,4vw,60px);padding:26px 0}
+.exd .m{color:var(--red);font-size:13px}
+.exb h3{font-size:clamp(22px,2.6vw,34px);font-weight:500;letter-spacing:-.03em;line-height:1.1}
+.exb .exc{color:var(--mut);margin:6px 0 16px;font-size:15px}
+.exb ul{list-style:none;padding:0;margin:0;display:grid;gap:10px;max-width:68ch}
+.exb li{position:relative;padding-left:18px;font-size:15px;line-height:1.55}
+.exb li::before{content:"";position:absolute;left:0;top:.62em;width:6px;height:6px;border-radius:50%;background:var(--red)}
+#experience .tags{border-top:1px solid var(--line);margin-top:0;padding-top:26px}
+@media(max-width:760px){.ex{grid-template-columns:1fr}}
