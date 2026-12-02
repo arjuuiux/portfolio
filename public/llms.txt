@@ -1,0 +1,48 @@
+# Arjun MK — Designer Chimp
+
+> Portfolio of Arjun MK, a freelance UI/UX and product designer based in Kochi, Kerala, India (hometown: Kannur). 3+ years of experience designing websites, landing pages, mobile apps, web apps and dashboards. Works with clients in Kochi, Kannur, Bangalore and across India, remotely or in person.
+
+The portfolio is a single page at https://designerchimp.vercel.app/ with an AI chat mascot (Designer Chimp) that answers questions about Arjun and his work.
+
+## Key facts
+
+- Role: UI/UX Designer and Product Designer (freelance work available)
+- Experience: 3+ years; 30+ websites and landing pages, 3+ mobile apps, 4+ web applications
+- Tools: Figma, FigJam, Adobe XD, Photoshop, Miro, Notion
+- Languages: Malayalam (native), English (advanced), Hindi (intermediate)
+- Work history: UI/UX Designer at Accolades Integrated, Kochi (March 2024 to present); UI/UX Designer at Sacrosys, Malappuram (October 2023 to January 2024)
+
+## Pages and links
+
+- [Portfolio home](https://designerchimp.vercel.app/): selected work, websites designed, about, experience, services, process, contact
+- [Resume (PDF)](https://designerchimp.vercel.app/Arjun-Resume.pdf): full CV
+- [LinkedIn](https://www.linkedin.com/in/arjun-mk-4b2256248): professional profile
+- [Instagram](https://www.instagram.com/arts_of_ambrozz): drawings and art
+
+## Selected work (case studies on the home page)
+
+- With Prana: therapist-led guided audio wellness platform; mobile app, web app and admin dashboard
+- MJK Finance (Micro Installment Management System): desktop web app for installment plans, collections, approvals and reports
+- Multi-Industry CRM: responsive B2B SaaS CRM for builders, EdTech, medical tourism and travel
+- Creative Marketplace: two-sided web marketplace for scripts, synopses and storyboards
+- Chef Cloud: cloud reporting web app for multi-branch restaurant owners
+- Pocket: mobile POS app for small shops
+
+## Websites designed
+
+- https://asha.education/
+- http://cidbi.com/
+- http://alphaarc.in/
+- http://aurexbuilders.com/
+- https://recruitnet.ie/
+- http://academy.adbox.in/
+
+## Services
+
+- UI/UX design for websites and landing pages
+- Mobile app design (iOS and Android)
+- Web app and dashboard design (ERPs, finance tools, admin systems)
+
+## Contact
+
+Use the "Say hi" section at the bottom of the portfolio, or message on LinkedIn or WhatsApp (link in that section).
