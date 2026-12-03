@@ -1,6 +1,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import type { Metadata, Viewport } from "next";
+import { FAQ } from "../lib/faq";
 
 const SITE = "https://designerchimp.vercel.app";
 const TITLE = "Freelance UI/UX Designer in Kerala, India — Arjun MK";
@@ -47,6 +48,11 @@ const JSON_LD = JSON.stringify({
         { "@type": "Country", name: "India" },
       ],
     },
+    {
+      "@type": "FAQPage",
+      "@id": SITE + "/#faq",
+      mainEntity: FAQ.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),
+    },
     { "@type": "WebSite", "@id": SITE + "/#site", url: SITE, name: "Designer Chimp", description: DESC, inLanguage: "en", author: { "@id": SITE + "/#arjun" } },
   ],
 });
@@ -64,7 +70,12 @@ export const viewport: Viewport = {
  */
 const read = (f: string) => fs.readFileSync(path.join(process.cwd(), "content", f), "utf8");
 const order: string[] = JSON.parse(read("order.json"));
-const BODY = order.map(read).join("");
+const esc = (t: string) => t.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+const FAQ_HTML =
+  '<section class="sec" id="faq" data-b><div class="w"><div class="hd"><h2 data-d>Quick<br>answers</h2><p class="m" data-d>06 — The things people ask most.</p></div>' +
+  FAQ.map((f) => `<div class="fq" data-d="b"><h3>${esc(f.q)}</h3><p>${esc(f.a)}</p></div>`).join("") +
+  "</div></section>";
+const BODY = order.flatMap((f) => (f === "10-connect.html" ? [FAQ_HTML, read(f)] : [read(f)])).join("");
 const THEME_INIT = read("theme-init.js");
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
