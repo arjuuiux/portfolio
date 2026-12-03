@@ -830,3 +830,4 @@ html.case-on .rb,html.case-on #cur,html.case-on #lay,html.case-on #gl{display:no
 .exb li::before{content:"";position:absolute;left:0;top:.62em;width:6px;height:6px;border-radius:50%;background:var(--red)}
 #experience .tags{border-top:1px solid var(--line);margin-top:0;padding-top:26px}
 @media(max-width:760px){.ex{grid-template-columns:1fr}}
+.pre header,.pre .hero,.pre .sec,.pre footer{opacity:0;animation:prerev 0s 3s forwards}@keyframes prerev{to{opacity:1}}

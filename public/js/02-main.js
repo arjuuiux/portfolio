@@ -100,9 +100,9 @@ pens(D.querySelector("#peek svg"),3000);pens(D.querySelector(".chb svg"),5500);
 var shy=$(".shy");
 var peek=D.getElementById("peek"),say=D.getElementById("say"),pch=peek.querySelector(".ch");
 var rb=D.getElementById("rb");
-if(RM){peek.classList.add("in");say.classList.add("in");go=true;rb.classList.add("show")}
+if(RM){D.documentElement.classList.remove("pre");peek.classList.add("in");say.classList.add("in");go=true;rb.classList.add("show")}
 else(function(){
- var de=D.documentElement;de.classList.add("intro");de.style.overflow="hidden";
+ var de=D.documentElement;de.classList.add("intro");de.classList.remove("pre");de.style.overflow="hidden";
  var R=peek.getBoundingClientRect(),cx=W()/2,cy=H()/2,sc=76/R.width,T0="translate("+(cx-(R.left+R.width/2))+"px,"+(cy-(R.top+R.height/2))+"px) scale("+sc+")";
  peek.style.transform=T0;pch.style.transition="none";peek.classList.add("in");void pch.offsetWidth;setTimeout(function(){pch.style.transition=""},60);
  var pulse=pch.animate([{scale:"1"},{scale:"1.12"},{scale:"1"}],{duration:1100,iterations:Infinity,easing:"ease-in-out"});
