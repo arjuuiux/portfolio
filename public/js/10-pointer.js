@@ -29,33 +29,36 @@
   if(/wa\.me/.test(h))return "WhatsApp";
   if(/\.pdf(\?|$)/.test(h)||el.hasAttribute("download"))return "Download";
   if(/^#/.test(h))return /^\s*←/.test(el.textContent)?"Back":"Go";
-  if(h)return "Open";
   return "Open";
  }
- var tx=0,ty=0,x=0,y=0,vx=0,vy=0,dx=0,dy=0,px=0,py=-.8,inside=false,shy=false,run=false,hov=false;
+ var cx=0,cy=0,x=0,y=0,px=0,py=0,inside=false,shy=false,run=false,hov=false,last=0,OX=16,OY=14;
  function show(on){ptr.classList.toggle("on",on)}
  D.addEventListener("mousemove",function(e){
-  if(!inside){inside=true;x=e.clientX;y=e.clientY;D.documentElement.classList.add("hascur")}
-  tx=e.clientX;ty=e.clientY;var t=e.target;
+  if(!inside){inside=true;x=e.clientX+OX;y=e.clientY+OY}
+  cx=e.clientX;cy=e.clientY;var t=e.target;
   var off=t.tagName==="IFRAME"||!!t.closest(TEXT);show(!off);
   var el=off?null:t.closest(CLICK);var h=!!el;
   if(h!==hov){hov=h;bd.classList.toggle("kh",h)}
   if(h)lab.textContent=labelFor(el);
   shy=!!t.closest(SHY);bd.classList.toggle("ksy",shy);
-  if(!run){run=true;requestAnimationFrame(loop)}
+  if(!run){run=true;last=performance.now();requestAnimationFrame(loop)}
  },{passive:true});
- D.documentElement.addEventListener("mouseleave",function(){inside=false;show(false);bd.classList.remove("kh","kc","ksy");hov=false;D.documentElement.classList.remove("hascur")});
+ D.documentElement.addEventListener("mouseleave",function(){inside=false;show(false);bd.classList.remove("kh","kc","ksy");hov=false});
  D.addEventListener("mousedown",function(){bd.classList.add("kc")});
  D.addEventListener("mouseup",function(){setTimeout(function(){bd.classList.remove("kc")},150)});
- function loop(){
-  var k=RM?1:.3,nx=x+(tx-x)*k,ny=y+(ty-y)*k;vx+=((nx-x)-vx)*.25;vy+=((ny-y)-vy)*.25;x=nx;y=ny;
+ (function blink(){setTimeout(function(){if(inside){bd.classList.add("kz");setTimeout(function(){bd.classList.remove("kz")},130)}blink()},3200+Math.random()*3500)})();
+ function loop(now){
+  var dt=Math.min(.05,(now-last)/1000);last=now;
+  var w=bd.offsetWidth,hh=bd.offsetHeight;
+  var ox=cx>innerWidth-w-30?-(w+OX):OX, oy=cy>innerHeight-hh-30?-(hh+OY-6):OY;
+  var tx=cx+ox,ty=cy+oy,k=RM?1:1-Math.exp(-dt*8);
+  x+=(tx-x)*k;y+=(ty-y)*k;
   ptr.style.transform="translate("+x.toFixed(1)+"px,"+y.toFixed(1)+"px)";
-  var sp=Math.hypot(vx,vy);
-  if(sp>.4){dx+=((vx/sp)-dx)*.22;dy+=((vy/sp)-dy)*.22}else{dx*=.94;dy*=.94}
-  var ex=dx*4,ey=dy*4-.8;if(shy){ex=-4;ey=4}
-  px+=(ex-px)*.25;py+=(ey-py)*.25;
+  var ex=x+10,ey=y+14,vx=cx-ex,vy=cy-ey,d=Math.hypot(vx,vy)||1,m=Math.min(1,d/22)*2.6;
+  var lx=vx/d*m,ly=vy/d*m;if(shy){lx=-2.6;ly=2.6}
+  px+=(lx-px)*.25;py+=(ly-py)*.25;
   ins.forEach(function(p){p.style.setProperty("--px",px.toFixed(2)+"px");p.style.setProperty("--py",py.toFixed(2)+"px")});
-  var still=Math.abs(tx-x)<.2&&Math.abs(ty-y)<.2&&Math.abs(ex-px)<.05&&Math.abs(ey-py)<.05&&sp<.05;
+  var still=Math.abs(tx-x)<.15&&Math.abs(ty-y)<.15&&Math.abs(lx-px)<.04&&Math.abs(ly-py)<.04;
   if(still)run=false;else requestAnimationFrame(loop)
  }
 })();
