@@ -30,4 +30,7 @@ D.addEventListener("click",function(e){
 });
 /* back/forward between these addresses often fires no hashchange on its own, so announce every step once */
 addEventListener("popstate",function(){fire();dup=location.href});
-addEventListener("hashchange",route);route();})();
+addEventListener("hashchange",route);route();
+/* an old /#slug link loads the home page's <title>; put the case study's title back once the page has settled */
+function fixTitle(){var k=R.getAttribute("data-case");if(k&&TT[k]&&D.title!==TT[k])D.title=TT[k]}
+addEventListener("load",function(){fixTitle();setTimeout(fixTitle,1200)});})();
