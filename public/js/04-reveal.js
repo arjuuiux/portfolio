@@ -12,9 +12,11 @@ function route(){var hs=location.hash||(slug()?"#"+slug():""),k=hs==="#micro-ins
  if(!on&&was){D.title="Freelance UI/UX Designer in Kerala, India — Arjun MK";var t=location.hash&&D.querySelector(location.hash);requestAnimationFrame(function(){if(t)t.scrollIntoView();else window.scrollTo(0,0)})}}
 /* moving between case study addresses inside the page: the same in-page transition as the old # links,
    announced as a hashchange so every listener (sound, lightbox, website popup, progress bar) reacts as before */
-var lastHash=location.hash;
+var dup=null;
 function fire(){try{dispatchEvent(new HashChangeEvent("hashchange"))}catch(e){var ev=D.createEvent("Event");ev.initEvent("hashchange",false,false);dispatchEvent(ev)}}
-function nav(url){history.pushState(null,"",url);fire()}
+function nav(url){dup=null;history.pushState(null,"",url);fire()}
+/* if the browser also fires its own hashchange for a step we already announced, let it through only once */
+addEventListener("hashchange",function(e){if(e.isTrusted&&dup===location.href){dup=null;e.stopImmediatePropagation()}});
 D.addEventListener("click",function(e){
  if(e.defaultPrevented||e.button||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
  var a=e.target.closest&&e.target.closest("a[href]");if(!a||(a.target&&a.target!=="_self")||a.hasAttribute("download"))return;
@@ -26,7 +28,6 @@ D.addEventListener("click",function(e){
  /* "← All work", the header menu and other # links while on a case study address go back to the home page sections */
  if(slug()&&h.charAt(0)==="#"){e.preventDefault();nav("/"+h)}
 });
-/* back/forward between addresses that share the same # (e.g. /work/pocket ⇄ /) fire no hashchange on their own */
-addEventListener("popstate",function(){if(location.hash===lastHash)fire()});
-addEventListener("hashchange",function(){lastHash=location.hash});
+/* back/forward between these addresses often fires no hashchange on its own, so announce every step once */
+addEventListener("popstate",function(){fire();dup=location.href});
 addEventListener("hashchange",route);route();})();

@@ -32,8 +32,15 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       title: c.title,
       description: c.description,
       locale: "en_IN",
+      // setting openGraph here replaces the inherited share image, so point at the same one explicitly
+      images: [{ url: "/opengraph-image.png", width: 1200, height: 630, alt: "Designer Chimp — Arjun MK" }],
     },
-    twitter: { card: "summary_large_image", title: c.title, description: c.description },
+    twitter: {
+      card: "summary_large_image",
+      title: c.title,
+      description: c.description,
+      images: [{ url: "/twitter-image.png", width: 1200, height: 630, alt: "Designer Chimp — Arjun MK" }],
+    },
   };
 }
 
