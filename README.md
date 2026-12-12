@@ -22,6 +22,7 @@ npm run build && npm start
 | `public/js/*.js` | The page scripts (theme, main animation system, chat, reveal, effects, lightbox, contact form) |
 | `public/{prana,mjk,crm,mkt,chef,pocket,me}/` | Images |
 | `public/Arjun-Resume.pdf` | Resume (the "Resume" tab) |
+| `app/work/[slug]/page.tsx`, `lib/cases.ts` | One address per case study (`/work/<slug>`) with its own title, description, canonical and sitemap entry. Same markup; `public/js/04-reveal.js` opens the case from the address, and old `/#<slug>` links still work |
 | `app/api/chat/route.ts` | Chimp chat → Groq's free API (streams the reply). System prompt in `lib/chimp-prompt.ts` |
 | `app/api/contact/route.ts` | Contact form → email via Resend |
 

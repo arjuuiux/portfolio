@@ -1,9 +1,32 @@
 
 (function(){var D=document,R=D.documentElement,io=null;
+/* each case study has its own address (/work/<slug>); opening and closing it in the page works exactly as before */
+var CS={"with-prana":"p","micro-installment":"m","multi-industry-crm":"c","creative-marketplace":"k","chef-cloud":"l","pocket":"o"};
+var TT={p:"With Prana — Wellness App UI/UX Case Study · Arjun MK",m:"MJK Finance — Installment Management System UI/UX Case Study · Arjun MK",c:"Multi-Industry CRM — B2B SaaS UI/UX Case Study · Arjun MK",k:"Creative Marketplace — Two-Sided Marketplace UI/UX Case Study · Arjun MK",l:"Chef Cloud — Restaurant Reporting Dashboard UI/UX Case Study · Arjun MK",o:"Pocket — Mobile POS App UI/UX Case Study · Arjun MK"};
+function slug(p){var m=/^\/work\/([a-z-]+)\/?$/.exec(p||location.pathname);return m&&CS[m[1]]?m[1]:""}
 function reveal(){var L=[].slice.call(D.querySelectorAll("#case .rv"));if(!("IntersectionObserver" in window)){L.forEach(function(e){e.classList.add("in")});return}
  if(io)io.disconnect();io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}})},{threshold:.08,rootMargin:"0px 0px -6% 0px"});L.forEach(function(e){e.classList.remove("in");io.observe(e)})}
-function route(){var hs=location.hash,k=hs==="#micro-installment"?"m":hs==="#multi-industry-crm"?"c":hs==="#creative-marketplace"?"k":hs==="#chef-cloud"?"l":hs==="#pocket"?"o":hs==="#with-prana"?"p":"",on=!!k,was=R.classList.contains("case-on"),wk=R.getAttribute("data-case")||"";
+function route(){var hs=location.hash||(slug()?"#"+slug():""),k=hs==="#micro-installment"?"m":hs==="#multi-industry-crm"?"c":hs==="#creative-marketplace"?"k":hs==="#chef-cloud"?"l":hs==="#pocket"?"o":hs==="#with-prana"?"p":"",on=!!k,was=R.classList.contains("case-on"),wk=R.getAttribute("data-case")||"";
  R.classList.toggle("case-on",on);R.classList.toggle("case-m",k==="m");R.classList.toggle("case-c",k==="c");R.classList.toggle("case-k",k==="k");R.classList.toggle("case-l",k==="l");R.classList.toggle("case-o",k==="o");R.setAttribute("data-case",k);
- if(on&&(!was||wk!==k)){D.title=({m:"MJK Finance",c:"Multi-Industry CRM",k:"Creative Marketplace",l:"Chef Cloud",o:"Pocket",p:"With Prana"})[k]+" — Case study · Arjun MK";window.scrollTo(0,0);reveal()}
- if(!on&&was){D.title="Designer Chimp — Arjun MK, UI/UX & Product Designer";var t=location.hash&&D.querySelector(location.hash);requestAnimationFrame(function(){if(t)t.scrollIntoView();else window.scrollTo(0,0)})}}
+ if(on&&(!was||wk!==k)){D.title=TT[k];window.scrollTo(0,0);reveal()}
+ if(!on&&was){D.title="Freelance UI/UX Designer in Kerala, India — Arjun MK";var t=location.hash&&D.querySelector(location.hash);requestAnimationFrame(function(){if(t)t.scrollIntoView();else window.scrollTo(0,0)})}}
+/* moving between case study addresses inside the page: the same in-page transition as the old # links,
+   announced as a hashchange so every listener (sound, lightbox, website popup, progress bar) reacts as before */
+var lastHash=location.hash;
+function fire(){try{dispatchEvent(new HashChangeEvent("hashchange"))}catch(e){var ev=D.createEvent("Event");ev.initEvent("hashchange",false,false);dispatchEvent(ev)}}
+function nav(url){history.pushState(null,"",url);fire()}
+D.addEventListener("click",function(e){
+ if(e.defaultPrevented||e.button||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
+ var a=e.target.closest&&e.target.closest("a[href]");if(!a||(a.target&&a.target!=="_self")||a.hasAttribute("download"))return;
+ var h=a.getAttribute("href"),u;try{u=new URL(h,location.href)}catch(x){return}
+ if(u.origin!==location.origin)return;
+ var s=slug(u.pathname);
+ /* a case study card */
+ if(s&&!u.hash){e.preventDefault();if(slug()!==s||location.hash)nav("/work/"+s);return}
+ /* "← All work", the header menu and other # links while on a case study address go back to the home page sections */
+ if(slug()&&h.charAt(0)==="#"){e.preventDefault();nav("/"+h)}
+});
+/* back/forward between addresses that share the same # (e.g. /work/pocket ⇄ /) fire no hashchange on their own */
+addEventListener("popstate",function(){if(location.hash===lastHash)fire()});
+addEventListener("hashchange",function(){lastHash=location.hash});
 addEventListener("hashchange",route);route();})();

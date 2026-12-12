@@ -1,6 +1,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import type { Metadata, Viewport } from "next";
+import { CASES } from "@/lib/cases";
 
 const SITE = "https://designerchimp.vercel.app";
 const TITLE = "Freelance UI/UX Designer in Kerala, India — Arjun MK";
@@ -64,13 +65,24 @@ export const viewport: Viewport = {
  */
 const read = (f: string) => fs.readFileSync(path.join(process.cwd(), "content", f), "utf8");
 const order: string[] = JSON.parse(read("order.json"));
-const BODY = order.map(read).join("");
+// Image paths in the markup are written relative ("mjk/x.webp"). Making them start with "/" keeps them
+// working on the case study addresses (/work/<slug>) too; on the home page they resolve to the same files.
+const BODY = order
+  .map(read)
+  .join("")
+  .replace(/(\s(?:src|data-zoom)=")(?=(?:prana|mjk|crm|mkt|chef|pocket|me)\/)/g, "$1/");
 const THEME_INIT = read("theme-init.js");
+// Old links like /#with-prana: switch the address to /work/with-prana before the page scripts run,
+// so the case study opens in place (the page scripts would otherwise drop the # and show the home page).
+const OLD_HASH = `(function(){try{var s=location.hash.slice(1);if(location.pathname==="/"&&${JSON.stringify(
+  CASES.map((c) => c.slug)
+)}.indexOf(s)>-1)history.replaceState(null,"","/work/"+s+location.search)}catch(e){}})()`;
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en" suppressHydrationWarning>
       <head>
+        <script dangerouslySetInnerHTML={{ __html: OLD_HASH }} />
         <script dangerouslySetInnerHTML={{ __html: THEME_INIT }} />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON_LD }} />
         {/* Google Tag Manager */}
