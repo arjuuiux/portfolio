@@ -10,7 +10,7 @@ var RM=matchMedia("(prefers-reduced-motion: reduce)").matches;
 /* repeated content */
 var meta=["Mobile App · 2026","Web App · 2026","Web App · 2026","Web App · 2025","Web App · 2023","Mobile App · 2024"];
 var projects=["With Prana","Micro Installment Management System","Multi-Industry CRM","Creative Marketplace","Chef Cloud","Pocket"];
-D.getElementById("cards").innerHTML=projects.map(function(n,i){if(i<6){var L=i===5?["#pocket","pr pktc","Pocket app screens preview"]:i===4?["#chef-cloud","pr chfc","Chef Cloud dashboard preview"]:i===3?["#creative-marketplace","pr mktc","Creative Marketplace screens preview"]:i===2?["#multi-industry-crm","pr crmc","Multi-Industry CRM dashboard preview"]:i?["#micro-installment","pr mj","MJK Finance installment dashboard preview"]:["#with-prana","pr","With Prana app preview"];return '<div class="cw" data-d="b"><i class="pk ch"></i><a class="card '+L[1]+'" href="'+L[0]+'" aria-label="'+n+' — open case study"><div class="thumb" role="img" aria-label="'+L[2]+'"></div><div class="t"><div class="ctl"><h3>'+n+'</h3><span class="tg">'+meta[i]+'</span></div><span class="m">0'+(i+1)+' <span class="arr">→</span></span></div></a></div>'}return '<div class="cw" data-d="b"><i class="pk ch"></i><article class="card"><label class="up"><input type="file" accept="image/*"><span>Add cover — '+n+'</span></label><div class="t"><div class="ctl"><h3>'+n+'</h3><span class="tg">'+meta[i]+'</span></div><span class="m">0'+(i+1)+'</span></div></article></div>'}).join("");
+D.getElementById("cards").innerHTML=projects.map(function(n,i){if(i<6){var L=i===5?["/work/pocket","pr pktc","Pocket app screens preview"]:i===4?["/work/chef-cloud","pr chfc","Chef Cloud dashboard preview"]:i===3?["/work/creative-marketplace","pr mktc","Creative Marketplace screens preview"]:i===2?["/work/multi-industry-crm","pr crmc","Multi-Industry CRM dashboard preview"]:i?["/work/micro-installment","pr mj","MJK Finance installment dashboard preview"]:["/work/with-prana","pr","With Prana app preview"];return '<div class="cw" data-d="b"><i class="pk ch"></i><a class="card '+L[1]+'" href="'+L[0]+'" aria-label="'+n+' — open case study"><div class="thumb" role="img" aria-label="'+L[2]+'"></div><div class="t"><div class="ctl"><h3>'+n+'</h3><span class="tg">'+meta[i]+'</span></div><span class="m">0'+(i+1)+' <span class="arr">→</span></span></div></a></div>'}return '<div class="cw" data-d="b"><i class="pk ch"></i><article class="card"><label class="up"><input type="file" accept="image/*"><span>Add cover — '+n+'</span></label><div class="t"><div class="ctl"><h3>'+n+'</h3><span class="tg">'+meta[i]+'</span></div><span class="m">0'+(i+1)+'</span></div></article></div>'}).join("");
 /* image upload */
 $(".up").forEach(function(u){var f=u.querySelector("input");function set(x){if(!x||x.type.indexOf("image")!==0)return;u.style.backgroundImage="url("+URL.createObjectURL(x)+")";u.classList.add("has")}f.onchange=function(){set(f.files[0])};u.ondragover=function(e){e.preventDefault()};u.ondrop=function(e){e.preventDefault();set(e.dataTransfer.files[0])}});
 /* prepare typeable text: every element's own text becomes hidden characters */
@@ -44,7 +44,7 @@ async function type(el,a){
 }
 async function work(el,a){
  var box=el.dataset.d=="b",r=el.getBoundingClientRect(),vis=r.bottom>0&&r.top<H()&&r.width>0;
- if(RM||!vis){el.classList.add("on");el._u.forEach(function(u){u.classList.remove("h")});guide(el);return}
+ if(RM||!vis||(D.documentElement.classList.contains("case-on")&&el.closest("header"))){el.classList.add("on");el._u.forEach(function(u){u.classList.remove("h")});guide(el);return}
  var f=(!box&&el._u[0])?el._u[0].getBoundingClientRect():r;
  mv(a,cl(f.left,W()),cl(f.top,H()),400+Math.random()*400);await sleep(560);
  var o=selbox(r,a,box);
@@ -100,7 +100,7 @@ pens(D.querySelector("#peek svg"),3000);pens(D.querySelector(".chb svg"),5500);
 var shy=$(".shy");
 var peek=D.getElementById("peek"),say=D.getElementById("say"),pch=peek.querySelector(".ch");
 var rb=D.getElementById("rb");
-if(RM){D.documentElement.classList.remove("pre");peek.classList.add("in");say.classList.add("in");go=true;rb.classList.add("show")}
+if(RM||/^\/work\/[a-z-]+\/?$/.test(location.pathname)){D.documentElement.classList.remove("pre");peek.classList.add("in");say.classList.add("in");go=true;rb.classList.add("show")}
 else(function(){
  var de=D.documentElement;de.classList.add("intro");de.classList.remove("pre");de.style.overflow="hidden";
  var R=peek.getBoundingClientRect(),cx=W()/2,cy=H()/2,sc=76/R.width,T0="translate("+(cx-(R.left+R.width/2))+"px,"+(cy-(R.top+R.height/2))+"px) scale("+sc+")";

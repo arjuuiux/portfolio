@@ -2,7 +2,7 @@
 
 > Portfolio of Arjun MK, a freelance UI/UX and product designer based in Kochi, Kerala, India (hometown: Kannur). 3+ years of experience designing websites, landing pages, mobile apps, web apps and dashboards. Works with clients in Kochi, Kannur, Bangalore and across India, remotely or in person.
 
-The portfolio is a single page at https://designerchimp.vercel.app/ with an AI chat mascot (Designer Chimp) that answers questions about Arjun and his work.
+The portfolio home page is https://designerchimp.vercel.app/ and each case study has its own page under https://designerchimp.vercel.app/work/. The site has an AI chat mascot (Designer Chimp) that answers questions about Arjun and his work.
 
 ## Key facts
 
@@ -19,14 +19,14 @@ The portfolio is a single page at https://designerchimp.vercel.app/ with an AI c
 - [LinkedIn](https://www.linkedin.com/in/arjun-mk-4b2256248): professional profile
 - [Instagram](https://www.instagram.com/arts_of_ambrozz): drawings and art
 
-## Selected work (case studies on the home page)
+## Selected work (case studies)
 
-- With Prana: therapist-led guided audio wellness platform; mobile app, web app and admin dashboard
-- MJK Finance (Micro Installment Management System): desktop web app for installment plans, collections, approvals and reports
-- Multi-Industry CRM: responsive B2B SaaS CRM for builders, EdTech, medical tourism and travel
-- Creative Marketplace: two-sided web marketplace for scripts, synopses and storyboards
-- Chef Cloud: cloud reporting web app for multi-branch restaurant owners
-- Pocket: mobile POS app for small shops
+- [With Prana](https://designerchimp.vercel.app/work/with-prana): therapist-led guided audio wellness platform; mobile app, web app and admin dashboard
+- [MJK Finance (Micro Installment Management System)](https://designerchimp.vercel.app/work/micro-installment): desktop web app for installment plans, collections, approvals and reports
+- [Multi-Industry CRM](https://designerchimp.vercel.app/work/multi-industry-crm): responsive B2B SaaS CRM for builders, EdTech, medical tourism and travel
+- [Creative Marketplace](https://designerchimp.vercel.app/work/creative-marketplace): two-sided web marketplace for scripts, synopses and storyboards
+- [Chef Cloud](https://designerchimp.vercel.app/work/chef-cloud): cloud reporting web app for multi-branch restaurant owners
+- [Pocket](https://designerchimp.vercel.app/work/pocket): mobile POS app for small shops
 
 ## Websites designed
 
