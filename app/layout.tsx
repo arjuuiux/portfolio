@@ -12,9 +12,10 @@ export const metadata: Metadata = {
   metadataBase: new URL(SITE),
   title: TITLE,
   description: DESC,
+  applicationName: "Designer Chimp",
   alternates: { canonical: "/" },
   robots: { index: true, follow: true },
-  openGraph: { type: "website", url: SITE, siteName: "Designer Chimp", title: TITLE, description: DESC, locale: "en_IN" },
+  openGraph: { type: "website", url: SITE + "/", siteName: "Designer Chimp", title: TITLE, description: DESC, locale: "en_IN" },
   twitter: { card: "summary_large_image", title: TITLE, description: DESC },
 };
 
@@ -48,8 +49,21 @@ const JSON_LD = JSON.stringify({
         { "@type": "Country", name: "India" },
       ],
     },
-    { "@type": "WebSite", "@id": SITE + "/#site", url: SITE, name: "Designer Chimp", description: DESC, inLanguage: "en", author: { "@id": SITE + "/#arjun" } },
   ],
+});
+
+// Google picks the name it shows above a result (here it showed "Vercel") from a WebSite block on the
+// home page. It reads that best as its own block whose url matches the canonical home address exactly.
+const SITE_NAME_LD = JSON.stringify({
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "@id": SITE + "/#site",
+  name: "Designer Chimp",
+  alternateName: ["DesignerChimp", "Designer Chimp by Arjun MK"],
+  url: SITE + "/",
+  description: DESC,
+  inLanguage: "en",
+  author: { "@id": SITE + "/#arjun" },
 });
 
 export const viewport: Viewport = {
@@ -84,6 +98,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <head>
         <script dangerouslySetInnerHTML={{ __html: OLD_HASH }} />
         <script dangerouslySetInnerHTML={{ __html: THEME_INIT }} />
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: SITE_NAME_LD }} />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON_LD }} />
         {/* Google Tag Manager */}
         <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-NZZ6N3QW" />
