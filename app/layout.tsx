@@ -14,7 +14,12 @@ export const metadata: Metadata = {
   description: DESC,
   applicationName: "Designer Chimp",
   alternates: { canonical: "/" },
-  robots: { index: true, follow: true },
+  authors: [{ name: "Arjun MK", url: SITE }],
+  creator: "Arjun MK",
+  publisher: "Arjun MK",
+  category: "design",
+  robots: { index: true, follow: true, googleBot: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1, "max-video-preview": -1 } },
+  other: { "geo.region": "IN-KL", "geo.placename": "Kochi", "content-language": "en-IN" },
   openGraph: { type: "website", url: SITE + "/", siteName: "Designer Chimp", title: TITLE, description: DESC, locale: "en_IN" },
   twitter: { card: "summary_large_image", title: TITLE, description: DESC },
 };
@@ -28,6 +33,8 @@ const JSON_LD = JSON.stringify({
       name: "Arjun MK",
       jobTitle: "Freelance UI/UX & Product Designer",
       url: SITE,
+      image: SITE + "/me/about-1b.webp",
+      description: "Freelance UI/UX and product designer from Kannur, based in Kochi, Kerala. 3+ years designing websites, mobile apps, web apps and dashboards.",
       address: { "@type": "PostalAddress", addressLocality: "Kochi", addressRegion: "Kerala", addressCountry: "IN" },
       worksFor: { "@type": "Organization", name: "Accolades Integrated" },
       knowsAbout: ["UI design", "UX design", "UI/UX design", "Product design", "Website design", "Mobile app design", "Dashboard design"],
@@ -41,6 +48,16 @@ const JSON_LD = JSON.stringify({
       description: "Freelance UI/UX and product design: websites, mobile apps, web apps and dashboards.",
       provider: { "@id": SITE + "/#arjun" },
       serviceType: ["UI/UX design", "Website design", "Mobile app design", "Dashboard design"],
+      image: SITE + "/opengraph-image.png",
+      hasOfferCatalog: {
+        "@type": "OfferCatalog",
+        name: "UI/UX design services",
+        itemListElement: [
+          { "@type": "Offer", itemOffered: { "@type": "Service", name: "Website & landing page design" } },
+          { "@type": "Offer", itemOffered: { "@type": "Service", name: "Mobile app UI/UX design" } },
+          { "@type": "Offer", itemOffered: { "@type": "Service", name: "Web app & dashboard UI/UX design" } },
+        ],
+      },
       areaServed: [
         { "@type": "City", name: "Kochi" },
         { "@type": "City", name: "Kannur" },
@@ -94,7 +111,7 @@ const OLD_HASH = `(function(){try{var s=location.hash.slice(1);if(location.pathn
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" suppressHydrationWarning>
+    <html lang="en-IN" suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: OLD_HASH }} />
         <script dangerouslySetInnerHTML={{ __html: THEME_INIT }} />
@@ -110,6 +127,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         />
         {/* Served untouched from /public: bundlers rewrite/drop some modern properties (e.g. `scale`) and the design must not change by a pixel */}
         <link rel="stylesheet" href="/styles.css" />
+        <link rel="preconnect" href="https://www.googletagmanager.com" />
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="" />
         {/* eslint-disable-next-line @next/next/no-page-custom-font */}
