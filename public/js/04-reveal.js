@@ -23,6 +23,8 @@ D.addEventListener("click",function(e){
  var h=a.getAttribute("href"),u;try{u=new URL(h,location.href)}catch(x){return}
  if(u.origin!==location.origin)return;
  var s=slug(u.pathname);
+ /* the logo: go to the top without leaving "#top" in the address */
+ if(h==="#top"){e.preventDefault();if(slug()){nav("/")}else{if(location.hash)history.replaceState(null,"",location.pathname+location.search);window.scrollTo({top:0,behavior:"smooth"})}return}
  /* a case study card */
  if(s&&!u.hash){e.preventDefault();if(slug()!==s||location.hash)nav("/work/"+s);return}
  /* "← All work", the header menu and other # links while on a case study address go back to the home page sections */
